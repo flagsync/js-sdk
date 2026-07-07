@@ -10,6 +10,7 @@ const STORAGE_MANAGER_FACTORY_MESSAGE = {
 
 const STORAGE_MANAGER_MESSAGE = {
   STORAGE_SET_FLAGS: 'storing flags',
+  STORAGE_REPLACE_FLAGS: 'replacing flags',
   STORAGE_GET_FLAGS: 'getting flags',
   STORAGE_PARSE_FAIL: 'failed to parse flags from storage',
 } as const;
@@ -22,10 +23,14 @@ const SERVICE_MANAGER_MESSAGE = {
 const STREAM_MANAGER_MESSAGE = {
   STREAM_CONNECTED: 'connection established',
   STREAM_MESSAGE_RECEIVED: 'message received',
+  STREAM_FULL_SET_RECEIVED: 'full flag set received',
   STREAM_CONN_OPEN: 'connection is open',
   STREAM_CONN_CLOSE: 'ungraceful connection close',
   STREAM_CONN_CLOSING: 'gracefully closing event stream',
   STREAM_RECONNECT: 'reestablishing connection',
+  STREAM_STALE: 'no events or heartbeats received, restarting connection',
+  STREAM_RESYNC_SUCCESS: 'flags resynced after reconnect',
+  STREAM_RESYNC_FAILED: 'flags resync failed',
   STREAM_MALFORMED_EVENT: 'malformed message event',
   STREAM_UNKNOWN_EVENT_STATE: 'unknown error state',
 } as const;
