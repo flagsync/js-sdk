@@ -28,6 +28,19 @@ export function localStorageManager(settings: FsSettings): IStoreManager {
     localStorage.setItem(buildKey(), JSON.stringify(flagSet));
   }
 
+  /**
+   * Replace the entire flag set, in memory and in localStorage. Unlike the
+   * merge in `set`, this drops flags absent from the incoming set — the only
+   * way deletes can take effect.
+   */
+  function replace(incoming: FsFlagSet) {
+    flagSet = {
+      ...incoming,
+    };
+    log.debug(formatter(MESSAGE.STORAGE_REPLACE_FLAGS));
+    localStorage.setItem(buildKey(), JSON.stringify(flagSet));
+  }
+
   function get(): FsFlagSet {
     log.debug(formatter(MESSAGE.STORAGE_GET_FLAGS));
     const cached = localStorage.getItem(buildKey());
@@ -55,6 +68,7 @@ export function localStorageManager(settings: FsSettings): IStoreManager {
 
   return {
     set,
+    replace,
     get,
   };
 }

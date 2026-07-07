@@ -29,7 +29,7 @@ export function pollManager(
       });
       log.debug(formatter(MESSAGE.POLL_SUCCESS));
       eventManager.internal.emit(
-        FsIntervalEvent.UPDATE_RECEIVED,
+        FsIntervalEvent.UPDATE_RECEIVED_FULL,
         res?.flags ?? {},
       );
     } catch (e) {
